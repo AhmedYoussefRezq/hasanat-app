@@ -1,5 +1,8 @@
 # حسنات — عدّاد الأذكار اليومية
 
+[![الإصدار](https://img.shields.io/github/v/release/AhmedYoussefRezq/hasanat-app?label=%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&color=A4512F)](https://github.com/AhmedYoussefRezq/hasanat-app/releases/latest)
+[![التحميلات](https://img.shields.io/github/downloads/AhmedYoussefRezq/hasanat-app/total?label=%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84%D8%A7%D8%AA&color=A4512F)](https://github.com/AhmedYoussefRezq/hasanat-app/releases/latest)
+
 تطبيق عربي RTL يعمل **بدون إنترنت**، يعدّ الأذكار من أول ماصحى لحد ما تنام، ويحوّل كل مرة إلى نقاط حسنات موثّقة بالمصدر ودرجة الحديث.
 
 ## البنية (من الأسكلات الموجودة)
