@@ -1,0 +1,763 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "@fontsource/amiri/400.css";
+@import "@fontsource/amiri/700.css";
+
+/* نفس نظام pro-starter: ورق، حبر، ولون واحد. مفيش تدرجات ولا كروت منفوخة ولا إيموجي. */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-display: "Amiri", "IBM Plex Sans Arabic", serif;
+
+  --color-paper: #f7f4ed;
+  --color-ink: #191b17;
+  --color-muted: #5f645d;
+  --color-line: #ddd7ca;
+  --color-accent: #a4512f;
+  --color-accent-soft: #f1e6dd;
+  --color-warn: #8f2f24;
+  --color-warn-soft: #f7e9e5;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+.shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.brand__mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand__sub {
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.today {
+  text-align: left;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.today strong {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.total-card {
+  margin-top: 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.total-card__label {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.total-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 15vw, 76px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-accent);
+  direction: ltr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-card__unit {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.stat {
+  border: 1px solid var(--color-line);
+  padding: 12px 14px;
+}
+
+.stat__label {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.stat__value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.4;
+  direction: ltr;
+  text-align: right;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn {
+  min-height: 44px;
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  padding: 8px 14px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.btn--solid {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn--solid:hover {
+  background: #8e4527;
+  color: #fff;
+}
+
+.section {
+  margin-top: 34px;
+}
+
+.section__head {
+  border-top: 1px solid var(--color-line);
+  padding-top: 12px;
+  margin-bottom: 14px;
+}
+
+.section__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 2px 0 0;
+}
+
+.section__hint {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.card {
+  position: relative;
+  border: 1px solid var(--color-line);
+  padding: 16px;
+  margin-bottom: 10px;
+  background: var(--color-paper);
+  overflow: hidden;
+}
+
+.card--done {
+  border-color: var(--color-accent);
+}
+
+.card--warn {
+  border-color: var(--color-warn);
+  background: var(--color-warn-soft);
+}
+
+.card__text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 2.05;
+  margin: 0 0 10px;
+}
+
+.card__text--small {
+  font-size: 19px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+}
+
+.badge--text {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.badge--warn {
+  border-color: var(--color-warn);
+  color: var(--color-warn);
+  font-weight: 700;
+}
+
+.reward {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin: 0 0 4px;
+}
+
+.source {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--color-accent);
+  margin: 6px 0 0;
+}
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.count {
+  font-size: 14px;
+  color: var(--color-muted);
+  direction: ltr;
+  margin-left: auto;
+}
+
+.count b {
+  color: var(--color-ink);
+  font-size: 17px;
+}
+
+.points {
+  font-size: 12px;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 2px 8px;
+  direction: ltr;
+}
+
+.tap {
+  min-width: 84px;
+  min-height: 44px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 15px;
+}
+
+.tap:hover {
+  background: #8e4527;
+}
+
+.tap--ghost {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.tap--undo {
+  min-width: auto;
+  border-color: var(--color-line);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.tap:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  height: 3px;
+  background: var(--color-accent);
+  transition: width 220ms ease;
+}
+
+.footer-note {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 27, 23, 0.55);
+  display: grid;
+  place-items: end center;
+  z-index: 20;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.panel {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 12px;
+}
+
+.panel__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.report-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-line);
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.report-row span:first-child {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.report-row b {
+  font-variant-numeric: tabular-nums;
+}
+
+.hist {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  height: 90px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hist__bar {
+  flex: 1;
+  background: var(--color-accent-soft);
+  border-top: 2px solid var(--color-accent);
+  min-height: 2px;
+  position: relative;
+}
+
+.hist__bar span {
+  position: absolute;
+  bottom: -22px;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--color-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  inset-inline: 0;
+  margin: auto;
+  width: max-content;
+  padding: 8px 18px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 14px;
+  z-index: 30;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+.toast--show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== بطاقة الصلاة ===== */
+
+.prayer {
+  margin-top: 18px;
+  border: 1px solid var(--color-line);
+  border-top: 2px solid var(--color-accent);
+  padding: 14px 16px 12px;
+}
+
+.prayer__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prayer__eyebrow {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.prayer__name {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.prayer__clock {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-accent);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer__countdown {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-accent);
+  margin-top: 4px;
+}
+
+.prayer__track {
+  height: 3px;
+  background: var(--color-line);
+  margin: 10px 0 12px;
+  overflow: hidden;
+}
+
+.prayer__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 800ms linear;
+}
+
+.prayer__times {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.prayer__time {
+  border: 1px solid var(--color-line);
+  padding: 5px 2px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.prayer__time b {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.prayer__time span {
+  font-size: 12px;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer__time.is-next {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.prayer__time.is-next b,
+.prayer__time.is-next span {
+  color: var(--color-accent);
+}
+
+.prayer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.prayer__pill {
+  font-size: 10px;
+  color: var(--color-muted);
+  border: 1px solid var(--color-line);
+  padding: 1px 7px;
+}
+
+.prayer__pill.is-on {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--icon {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 12px;
+  flex: none;
+}
+
+/* ===== إعدادات الصلاة ===== */
+
+.field {
+  margin-top: 16px;
+}
+
+.field__label {
+  display: block;
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.field__hint {
+  font-size: 11px;
+  color: var(--color-muted);
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+.select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.select:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-line);
+  margin-top: 16px;
+}
+
+.switch-row__text b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.switch-row__text span {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.switch {
+  width: 52px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  padding: 0;
+  position: relative;
+}
+
+.switch span {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 22px;
+  height: 22px;
+  background: var(--color-muted);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.switch.is-on {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.switch.is-on span {
+  background: var(--color-paper);
+  transform: translateX(-22px);
+}
+
+.perm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+}
+
+.perm__text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.perm__text b {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+}
+
+.perm b.ok {
+  color: var(--color-accent);
+}
+
+.perm b.bad {
+  color: var(--color-warn);
+}
+
+.perm .btn {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.panel__note {
+  font-size: 11px;
+  color: var(--color-muted);
+  line-height: 1.8;
+  margin: 14px 0 0;
+}
+
+.panel__cta {
+  width: 100%;
+  margin-top: 12px;
+}
+
