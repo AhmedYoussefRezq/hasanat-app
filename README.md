@@ -32,10 +32,10 @@ npm run preview    # http://localhost:4176
 كل شيء في `localStorage` تحت المفتاح `hasanat.v1` على شكل `days[YYYY-MM-DD][dhikrId] = count`. اليوم بيتصفّر تلقائيًا بتغيير التاريخ، وسلسلة الأيام بتتحسب من الأيام اللي فيها عدّ فعلي. مفيش أي طلب شبكة — الخطوط والمنطق كلهم جوه الـ APK.
 
 ## APK جاهز
-**صفحة الإصدار: https://github.com/AhmedYoussefRezq/hasanat-app/releases/tag/v2.0.0**
-**رابط تنزيل مباشر: https://github.com/AhmedYoussefRezq/hasanat-app/releases/download/v2.0.0/hasanat-v2-adhan.apk**
+**صفحة الإصدار: https://github.com/AhmedYoussefRezq/hasanat-app/releases/tag/v2.1.0**
+**رابط تنزيل مباشر: https://github.com/AhmedYoussefRezq/hasanat-app/releases/download/v2.1.0/hasanat-v2.1.0.apk**
 
-الملف: `hasanat-v2-adhan.apk` (٥٬٤٤٤٬٤٠٢ بايت = ٥٫٤ MB) — الاسم `حسنات`، الحزمة `com.hasanat.adhkar`، يعمل من أندرويد ٦ فأعلى (minSdk ٢٣)، ومعه مواقيت الصلاة وتنبيه الأذان. افتح الرابط على الموبايل ووافق على تثبيت من مصادر غير معروفة. النسخة دي `debug` وموقّعة بشهادة التطوير — عشان نشر رسمي على متجر لازم keystore خاص بيك بس.
+الملف: `hasanat-v2.1.0.apk` (٥٬١٨٤٬٩٣٠ بايت = ٥٫٢ MB) — الاسم `حسنات`، الحزمة `com.hasanat.adhkar`، versionCode ٢، يعمل من أندرويد ٦ فأعلى (minSdk ٢٣)، ومعه مواقيت الصلاة وتنبيه الأذان والمحتوى الجديد (٦١ ذكرًا وأسماء الله). افتح الرابط على الموبايل ووافق على تثبيت من مصادر غير معروفة. النسخة دي `debug` وموقّعة بشهادة التطوير — عشان نشر رسمي على متجر لازم keystore خاص بيك بس.
 
 عدد التحميلات يظهر جنب الملف في صفحة الإصدار تحت Assets.
 

@@ -328,7 +328,7 @@ function sourcesHtml(): string {
         (item) => `<div style="border-bottom:1px solid var(--color-line);padding:12px 0">
         <p class="card__text card__text--small" style="margin-bottom:6px">${item.text}</p>
         <div class="meta">
-          ${badge(item.grade, item.grade === 'موضوع' || item.grade === 'تنبيه' ? 'warn' : '')}
+          ${badge(item.grade, item.grade === 'موضوع' || item.grade === 'ضعيف' || item.grade === 'تنبيه' ? 'warn' : '')}
           ${item.basis === 'text' ? badge('رقم من الحديث', 'text') : ''}
           ${item.basis === 'general' ? badge('قاعدة عامة') : ''}
           ${item.basis === 'none' ? badge('لا تُحسب', 'warn') : ''}
