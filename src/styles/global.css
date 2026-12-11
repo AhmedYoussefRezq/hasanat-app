@@ -275,6 +275,14 @@ a {
   font-size: 19px;
 }
 
+.meaning {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin: -4px 0 10px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--color-line);
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;

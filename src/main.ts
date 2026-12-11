@@ -1,6 +1,7 @@
 import './styles/global.css'
-import { adhkar, sections, dhikrById } from './data/adhkar'
+import { adhkar, sections, dhikrById, dailyPool } from './data/adhkar'
 import type { Dhikr } from './data/adhkar'
+import { NAMES } from './data/names'
 import { CITIES, cityById } from './lib/cities'
 import {
   METHODS,
@@ -62,6 +63,11 @@ function dateKey(date: Date): string {
 function shiftDay(key: string, delta: number): string {
   const [y, m, d] = key.split('-').map(Number)
   return dateKey(new Date(y, m - 1, d + delta))
+}
+
+/** رقم اليوم منذ ١٩٧٠ — يحتار عليه ذكر اليوم واسم الله اليوم */
+function dayNumber(date = new Date()): number {
+  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000)
 }
 
 function load(): Store {
@@ -172,6 +178,9 @@ function cardHtml(item: Dhikr): string {
     ? ''
     : `<span class="points">+${ar(item.points)}</span>`
 
+  const goal = item.dailyGoal && item.dailyGoal > 0 ? item.dailyGoal : 0
+  const goalProgress = goal ? Math.min(100, (count / goal) * 100) : 0
+
   const actions = isNotice
     ? ''
     : `<div class="card__actions">
@@ -184,12 +193,39 @@ function cardHtml(item: Dhikr): string {
 
   return `<article class="card${done ? ' card--done' : ''}${isNotice ? ' card--warn' : ''}">
     <p class="card__text${textSize}">${item.text}</p>
+    ${item.meaning ? `<p class="meaning">${item.meaning}</p>` : ''}
     <div class="meta">${badges}</div>
     <p class="reward">${item.reward}</p>
     <p class="source">${item.source}</p>
     ${item.note ? `<p class="note">${item.note}</p>` : ''}
+    ${goal && !isNotice ? `<p class="note">هدف اليوم: ${ar(Math.min(count, goal))} / ${ar(goal)}</p><div class="progress" style="width:${goalProgress}%"></div>` : ''}
     ${actions}
-    ${item.target > 0 && !isNotice ? `<div class="progress" style="width:${progress}%"></div>` : ''}
+    ${item.target > 0 && !isNotice && !goal ? `<div class="progress" style="width:${progress}%"></div>` : ''}
+  </article>`
+}
+
+function dailyHtml(): string {
+  const item = dailyPool[Math.abs(dayNumber()) % dailyPool.length]
+  if (!item) return ''
+  return `<section class="section" aria-label="ذكر اليوم">
+      <div class="section__head">
+        <div class="section__eyebrow">اليوم</div>
+        <h2 class="section__title">ذكر اليوم</h2>
+        <div class="section__hint">ذكر واحد يظهر كل يوم، ونفسه موجود في قسمه</div>
+      </div>
+      ${cardHtml(item)}
+    </section>`
+}
+
+function namesCardHtml(): string {
+  const index = Math.abs(dayNumber()) % NAMES.length
+  const entry = NAMES[index]
+  return `<article class="card">
+    <p class="card__text">${entry.name}</p>
+    <p class="meaning">${entry.meaning}</p>
+    <div class="meta">${badge('اسم الله اليوم')}${badge('بلا نقاط', 'warn')}</div>
+    <p class="reward">تأمّل في المعنى اليوم. الاسم يُذكر بلا عدد محدد.</p>
+    <p class="source">${ar(index + 1)} من ${ar(NAMES.length)} — ترتيب رواية الترمذي، والعدد محل خلاف بين العلماء.</p>
   </article>`
 }
 
@@ -224,16 +260,21 @@ function summaryHtml(): string {
 
 function sectionsHtml(): string {
   return sections
-    .map(
-      (section, index) => `<section class="section">
+    .map((section, index) => {
+      const body =
+        section.key === 'names'
+          ? namesCardHtml()
+          : adhkar.filter((item) => item.time === section.key).map(cardHtml).join('')
+
+      return `<section class="section">
         <div class="section__head">
           <div class="section__eyebrow">${pad2(index + 1)}</div>
           <h2 class="section__title">${section.title}</h2>
           <div class="section__hint">${section.hint}</div>
         </div>
-        ${adhkar.filter((item) => item.time === section.key).map(cardHtml).join('')}
-      </section>`,
-    )
+        ${body}
+      </section>`
+    })
     .join('')
 }
 
@@ -287,7 +328,7 @@ function sourcesHtml(): string {
         (item) => `<div style="border-bottom:1px solid var(--color-line);padding:12px 0">
         <p class="card__text card__text--small" style="margin-bottom:6px">${item.text}</p>
         <div class="meta">
-          ${badge(item.grade, item.grade === 'موضوع' ? 'warn' : '')}
+          ${badge(item.grade, item.grade === 'موضوع' || item.grade === 'تنبيه' ? 'warn' : '')}
           ${item.basis === 'text' ? badge('رقم من الحديث', 'text') : ''}
           ${item.basis === 'general' ? badge('قاعدة عامة') : ''}
           ${item.basis === 'none' ? badge('لا تُحسب', 'warn') : ''}
@@ -548,7 +589,7 @@ function render(): void {
   const sectionsEl = document.getElementById('sections')
   const report = document.getElementById('report-panel')
   const sources = document.getElementById('sources-panel')
-  if (summary) summary.innerHTML = prayerCardHtml() + summaryHtml()
+  if (summary) summary.innerHTML = prayerCardHtml() + dailyHtml() + summaryHtml()
   if (sectionsEl) sectionsEl.innerHTML = sectionsHtml()
   if (report && !document.getElementById('report')?.hasAttribute('hidden')) {
     report.innerHTML = reportHtml()
